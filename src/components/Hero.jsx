@@ -43,7 +43,8 @@ const Hero = () => {
         muted={isMuted}
         playsInline
         onEnded={handleVideoEnd}
-        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+       className="absolute top-0 left-0 w-full h-full object-cover z-0"
+style={{ transform: 'scale(1.15) translateY(5%)' }}
       >
         <source src={heroVideo} type="video/mp4" />
         Your browser does not support the video tag.
