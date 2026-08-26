@@ -47,7 +47,6 @@ const Hero = () => {
       {/* Background Video */}
       <video
         ref={videoRef}
-        autoPlay
         playsInline
         muted
         onPlay={() => setIsPlaying(true)}
