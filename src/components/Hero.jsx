@@ -21,7 +21,6 @@ const Hero = () => {
       <video
         ref={videoRef}
         autoPlay
-        muted
         playsInline
        className="absolute top-0 left-0 w-full h-full object-cover z-0"
 style={{ transform: 'scale(1.15) translateY(5%)' }}
