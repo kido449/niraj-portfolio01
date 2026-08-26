@@ -62,10 +62,10 @@ style={{ transform: 'scale(1.15) translateY(5%)' }}
       <button
         type="button"
         onClick={toggleVideo}
-        aria-label={!isSoundOn ? 'Play hero video with sound' : isPlaying ? 'Pause hero video' : 'Play hero video'}
+        aria-label={isPlaying ? 'Pause hero video' : 'Play hero video'}
         className="absolute bottom-8 right-6 z-30 rounded-full border border-white/60 bg-black/70 px-5 py-3 text-xs font-bold uppercase tracking-widest text-white shadow-lg backdrop-blur-sm transition hover:bg-[#ff2a2a] focus:outline-none focus:ring-2 focus:ring-white md:right-12"
       >
-        {!isSoundOn ? 'Play with sound' : isPlaying ? 'Pause' : 'Play'}
+        {isPlaying ? 'Pause' : 'Play'}
       </button>
 
       {/* Content Container */}
