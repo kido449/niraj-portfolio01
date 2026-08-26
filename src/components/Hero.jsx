@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 // Adjusted import path for the video
@@ -6,6 +6,8 @@ import heroVideo from '../assets/hero video/can_you_change_this_prompt_lik.mp4';
 
 const Hero = () => {
   const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isSoundOn, setIsSoundOn] = useState(false);
 
   useEffect(() => {
     AOS.init({
@@ -15,6 +17,31 @@ const Hero = () => {
     });
   }, []);
 
+  const playWithSound = () => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    video.muted = false;
+    video.play().then(() => {
+      setIsPlaying(true);
+      setIsSoundOn(true);
+    });
+  };
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (!isSoundOn || video.paused) {
+      playWithSound();
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
   return (
     <section className="relative w-full h-screen overflow-hidden bg-black">
       {/* Background Video */}
@@ -22,12 +49,24 @@ const Hero = () => {
         ref={videoRef}
         autoPlay
         playsInline
+        muted
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
        className="absolute top-0 left-0 w-full h-full object-cover z-0"
 style={{ transform: 'scale(1.15) translateY(5%)' }}
       >
         <source src={heroVideo} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
+
+      <button
+        type="button"
+        onClick={toggleVideo}
+        aria-label={!isSoundOn ? 'Play hero video with sound' : isPlaying ? 'Pause hero video' : 'Play hero video'}
+        className="absolute bottom-8 right-6 z-30 rounded-full border border-white/60 bg-black/70 px-5 py-3 text-xs font-bold uppercase tracking-widest text-white shadow-lg backdrop-blur-sm transition hover:bg-[#ff2a2a] focus:outline-none focus:ring-2 focus:ring-white md:right-12"
+      >
+        {!isSoundOn ? 'Play with sound' : isPlaying ? 'Pause' : 'Play'}
+      </button>
 
       {/* Content Container */}
       <div className="absolute inset-0 z-20 px-6 pb-20 md:pb-[8%] md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-end md:justify-between items-start md:items-end text-left w-full">
